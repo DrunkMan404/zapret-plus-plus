@@ -1,0 +1,373 @@
+{
+  "socks_port": 10818,
+  "http_port": 10819,
+  "first_profile_port": 10820,
+  "profiles": [
+    {
+      "link": "vless://ВСТАВЬ-СВОЮ-ССЫЛКУ",
+      "name": "Мой сервер",
+      "uuid": "",
+      "host": "",
+      "server_port": 0,
+      "security": "reality",
+      "network": "tcp",
+      "flow": "xtls-rprx-vision",
+      "sni": "",
+      "fingerprint": "qq",
+      "public_key": "",
+      "short_id": "",
+      "spider_x": "",
+      "path": "",
+      "ws_host": "",
+      "service_name": "",
+      "alpn": "",
+      "id": "p1",
+      "port": 10820,
+      "enabled": true,
+      "groups": [
+        {
+          "id": "g1",
+          "name": "Telegram",
+          "color": "sky",
+          "domains": [
+            "geosite:telegram",
+            "geoip:telegram",
+            "t.me",
+            "telegram.org",
+            "telegram.me",
+            "telegram.dog",
+            "telesco.pe"
+          ]
+        },
+        {
+          "id": "g2",
+          "name": "Spotify",
+          "color": "green",
+          "domains": [
+            "geosite:spotify",
+            "spotify.com",
+            "scdn.co",
+            "spotifycdn.com"
+          ]
+        },
+        {
+          "id": "g3",
+          "name": "ChatGPT",
+          "color": "teal",
+          "domains": [
+            "openai.com",
+            "chatgpt.com",
+            "oaistatic.com",
+            "oaiusercontent.com",
+            "sora.com",
+            "oaistatsig.com"
+          ]
+        },
+        {
+          "id": "g4",
+          "name": "Claude",
+          "color": "orange",
+          "domains": [
+            "claude.ai",
+            "anthropic.com",
+            "claudeusercontent.com",
+            "claude.com"
+          ]
+        },
+        {
+          "id": "g5",
+          "name": "Notion",
+          "color": "slate",
+          "domains": [
+            "notion.so",
+            "notion.site",
+            "notion.com",
+            "notion-static.com"
+          ]
+        },
+        {
+          "id": "g7",
+          "name": "Reddit",
+          "color": "orange",
+          "domains": [
+            "reddit.com",
+            "redd.it",
+            "redditstatic.com",
+            "redditmedia.com"
+          ]
+        },
+        {
+          "id": "g8",
+          "name": "X / Twitter",
+          "color": "slate",
+          "domains": [
+            "geosite:twitter",
+            "x.com",
+            "twitter.com",
+            "twimg.com",
+            "t.co",
+            "x.ai"
+          ]
+        },
+        {
+          "id": "g9",
+          "name": "Прочее",
+          "color": "amber",
+          "domains": [
+            "mega.nz",
+            "localsend.org",
+            "lrclib.net",
+            "aternos.org",
+            "dzet.su",
+            "rust-ru.com"
+          ]
+        },
+        {
+          "id": "g10",
+          "name": "Google AI",
+          "color": "teal",
+          "domains": [
+            "gemini.google.com",
+            "gemini.app.google",
+            "gemini.gstatic.com",
+            "geminiweb-pa.clients6.google.com",
+            "aistudio.google.com",
+            "notebooklm.google.com",
+            "ai.google.dev",
+            "generativelanguage.googleapis.com"
+          ]
+        },
+        {
+          "id": "g11",
+          "name": "Новости",
+          "color": "rose",
+          "domains": [
+            "dw.com",
+            "meduza.io",
+            "svoboda.org",
+            "themoscowtimes.com",
+            "currenttime.tv",
+            "rferl.org"
+          ]
+        },
+        {
+          "id": "g12",
+          "name": "Почта Proton и Tuta",
+          "color": "violet",
+          "domains": [
+            "proton.me",
+            "protonmail.com",
+            "protonvpn.com",
+            "tutanota.com",
+            "tuta.com"
+          ]
+        },
+        {
+          "id": "g13",
+          "name": "Dropbox",
+          "color": "blue",
+          "domains": [
+            "dropbox.com",
+            "dropboxusercontent.com",
+            "dropboxstatic.com"
+          ]
+        },
+        {
+          "id": "g14",
+          "name": "Imgur",
+          "color": "green",
+          "domains": [
+            "imgur.com",
+            "imgur.io"
+          ]
+        },
+        {
+          "id": "g15",
+          "name": "Dailymotion",
+          "color": "sky",
+          "domains": [
+            "dailymotion.com",
+            "dmcdn.net"
+          ]
+        },
+        {
+          "id": "g16",
+          "name": "Speedtest",
+          "color": "amber",
+          "domains": [
+            "speedtest.net",
+            "ookla.com"
+          ]
+        },
+        {
+          "id": "g17",
+          "name": "Rutracker",
+          "color": "slate",
+          "domains": [
+            "rutracker.org",
+            "rutrk.org",
+            "rutracker.cc"
+          ]
+        },
+        {
+          "id": "g18",
+          "name": "Флибуста",
+          "color": "orange",
+          "domains": [
+            "flibusta.is",
+            "flibusta.site"
+          ]
+        },
+        {
+          "id": "g19",
+          "name": "GitHub",
+          "color": "violet",
+          "domains": [
+            "github.com",
+            "githubusercontent.com",
+            "githubassets.com",
+            "github.io",
+            "github.dev",
+            "ghcr.io"
+          ]
+        },
+        {
+          "id": "g20",
+          "name": "Instagram",
+          "color": "pink",
+          "domains": [
+            "geosite:instagram",
+            "instagram.com",
+            "cdninstagram.com",
+            "fbcdn.net"
+          ]
+        },
+        {
+          "id": "g21",
+          "name": "Facebook",
+          "color": "blue",
+          "domains": [
+            "geosite:facebook",
+            "facebook.com",
+            "fb.com",
+            "meta.com"
+          ]
+        },
+        {
+          "id": "g23",
+          "name": "Figma",
+          "color": "pink",
+          "domains": [
+            "figma.com",
+            "figma.site",
+            "figma-alpha-api.s3-us-west-2.amazonaws.com"
+          ]
+        },
+        {
+          "id": "g24",
+          "name": "Medium",
+          "color": "green",
+          "domains": [
+            "medium.com",
+            "miro.medium.com"
+          ]
+        },
+        {
+          "id": "g25",
+          "name": "SoundCloud",
+          "color": "orange",
+          "domains": [
+            "soundcloud.com",
+            "sndcdn.com"
+          ]
+        },
+        {
+          "id": "g26",
+          "name": "Patreon",
+          "color": "rose",
+          "domains": [
+            "patreon.com",
+            "patreonusercontent.com"
+          ]
+        },
+        {
+          "id": "g27",
+          "name": "Grok",
+          "color": "slate",
+          "domains": [
+            "grok.com"
+          ]
+        },
+        {
+          "id": "g28",
+          "name": "OpenRouter",
+          "color": "violet",
+          "domains": [
+            "openrouter.ai"
+          ]
+        },
+        {
+          "id": "g29",
+          "name": "Hugging Face",
+          "color": "amber",
+          "domains": [
+            "huggingface.co",
+            "hf.co"
+          ]
+        },
+        {
+          "id": "g30",
+          "name": "BBC",
+          "color": "rose",
+          "domains": [
+            "bbc.com",
+            "bbc.co.uk",
+            "bbci.co.uk"
+          ]
+        },
+        {
+          "id": "g31",
+          "name": "LinkedIn",
+          "color": "blue",
+          "domains": [
+            "linkedin.com",
+            "licdn.com"
+          ]
+        },
+        {
+          "id": "g22",
+          "name": "WhatsApp",
+          "color": "green",
+          "domains": [
+            "geosite:whatsapp",
+            "whatsapp.com",
+            "whatsapp.net",
+            "wa.me"
+          ]
+        },
+        {
+          "id": "g6",
+          "name": "Steam",
+          "color": "slate",
+          "domains": [
+            "regexp:(?i)^steamcloud.*\\.amazonaws\\.com$"
+          ]
+        },
+        {
+          "id": "g32",
+          "name": "Discord",
+          "color": "indigo",
+          "domains": [
+            "geosite:discord",
+            "discord.com",
+            "discord.gg",
+            "discord.media",
+            "discordapp.com",
+            "discordapp.net",
+            "discordcdn.com"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="panel-token" content="__PANEL_TOKEN__">
+<title>Zapret++ - панель</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%232c5fd8%27/%3E%3Cpath d=%27M6 11h12l-3-3 2-2 6 6-6 6-2-2 3-3H6z%27 fill=%27%23fff%27/%3E%3Cpath d=%27M26 21H14l3 3-2 2-6-6 6-6 2 2-3 3h12z%27 fill=%27%23a8c4ff%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+ <div class="topbar-inner">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true">
+      <rect width="32" height="32" rx="8"/>
+      <path d="M6 11h12l-3-3 2-2 6 6-6 6-2-2 3-3H6z" class="a"/>
+      <path d="M26 21H14l3 3-2 2-6-6 6-6 2 2-3 3h12z" class="b"/>
+    </svg>
+    <div class="brand-text">
+      <strong>Zapret++</strong>
+      <span>раздельная маршрутизация</span>
+    </div>
+  </div>
+
+  <div id="status" class="status">Загружаю…</div>
+
+  <div class="actions">
+    <button id="btn-update" class="update hidden">Обновить</button>
+    <button id="btn-check" class="ghost">Проверить все</button>
+    <button id="btn-telegram" class="ghost">Telegram</button>
+    <button id="btn-apply" class="primary">Применить</button>
+    <button id="btn-power" class="danger">Отключить</button>
+  </div>
+ </div>
+</header>
+
+<nav class="tabs" id="tabs">
+ <div class="tabs-inner">
+  <button class="tab is-active" data-tab="routes">Маршруты</button>
+  <button class="tab" data-tab="dpi">Обход DPI</button>
+  <button class="tab" data-tab="system">Система</button>
+ </div>
+</nav>
+
+<div class="feed">
+  <div id="netbar" class="netbar hidden"></div>
+  <div id="legacy" class="legacy hidden"></div>
+  <div id="message" class="message hidden"></div>
+  <div id="progress" class="progress hidden">
+    <div class="progress-title"></div>
+    <div class="progress-track"><div class="progress-fill"></div></div>
+    <div class="progress-note"></div>
+  </div>
+</div>
+
+<main>
+
+  <section class="panel is-active" data-panel="routes">
+
+    <div id="routes-pending" class="pending-bar hidden"></div>
+
+    <div class="card subs srcs">
+      <h2>Добавить серверы</h2>
+      <details id="src-sub" open>
+        <summary>Подписка</summary>
+        <p class="hint">Вставьте ссылку подписки, ссылки серверов (по одной на строку) или настройки Happ / v2rayN.</p>
+        <div class="row">
+          <textarea id="sub-url" rows="2" aria-label="Подписка или импорт Happ / v2rayN" placeholder="https://…, vless://…, happ://… или JSON" autocomplete="off"></textarea>
+          <button id="btn-sub-add" class="primary">Добавить</button>
+        </div>
+        <div id="servers-import"></div>
+        <div id="sub-list"></div>
+      </details>
+    </div>
+
+    <div id="suggested" class="card hidden">
+      <h2>Домены из текущего конфига</h2>
+      <p class="hint">Нашлись в <code>config.json</code>. Выбери влеску, к которой их привязать.</p>
+      <div id="suggested-list" class="chips"></div>
+      <div class="row">
+        <select id="suggested-target"></select>
+        <button id="btn-suggested" class="ghost">Привязать все</button>
+      </div>
+    </div>
+
+    <div id="profiles"></div>
+  </section>
+
+  <section class="panel" data-panel="dpi">
+    <div class="card zapret">
+      <h2>Discord и YouTube - zapret</h2>
+      <p class="hint">Отдельный механизм, к туннелю отношения не имеет: лечит блокировки
+         прямо в сетевом стеке. Через него Discord и YouTube ходят напрямую,
+         на полной скорости провайдера.</p>
+      <div id="zapret-status" class="zstatus">Читаю состояние…</div>
+      <div id="zapret-controls"></div>
+      <pre id="zapret-report" class="report hidden"></pre>
+    </div>
+    <div id="dpi-extra"></div>
+  </section>
+
+  <section class="panel" data-panel="system">
+    <div class="card setup" id="setup"></div>
+
+    <div class="card traycard">
+      <h2>Значок в трее</h2>
+      <p class="hint">Панель живёт и без открытой вкладки: у часов есть значок с меню
+         (открыть окно, включить или отключить, статус, выйти). Оттуда же приходят
+         уведомления: ядро упало или не поднялось, подписка кончается (за 3 дня),
+         вышла новая версия.</p>
+      <p id="tray-text" class="hint">Читаю состояние…</p>
+      <ul id="tray-recent" class="notes"></ul>
+      <div class="row">
+        <button id="btn-notify-test" class="ghost">Проверить уведомление</button>
+        <button id="btn-quit" class="ghost">Закрыть панель</button>
+      </div>
+    </div>
+
+    <div class="card g1card">
+      <h2>Вход в Windows и диагностика</h2>
+      <label class="g1-check"><input type="checkbox" id="g1-login">
+        <span>Показывать значок при входе в Windows</span></label>
+      <p id="g1-login-note" class="hint">Читаю состояние…</p>
+      <div class="row">
+        <button id="g1-diag" class="ghost">Что не так?</button>
+        <button id="g1-report" class="ghost">Сохранить отчёт</button>
+      </div>
+      <p id="g1-summary" class="hint"></p>
+      <ul id="g1-steps" class="notes"></ul>
+      <details class="help-box">
+        <summary>Если пропал интернет или что-то сломалось</summary>
+        <p class="hint">Если вы не можете решить проблему - Отключите утилиту с помощью кнопки Отключить.</p>
+        <ol class="help-steps">
+          <li>Нажмите «Применить» вверху или «Что не так?» выше, чтобы увидеть причину.</li>
+          <li>Если панель открыта, нажмите «Отключить» в правом верхнем углу — это выключит прокси, ядро и zapret, ничего не удаляя.</li>
+          <li>Если окно не открывается: завершите процессы ZapretPlusPlus / panel.exe (включая фоновый сторож) в Диспетчере задач и выключите прокси 127.0.0.1:10819 в параметрах сети Windows. Удаление задачи из Планировщика не останавливает уже запущенный сторож.</li>
+        </ol>
+      </details>
+    </div>
+
+    <div class="card calls">
+      <h2>Звонки через туннель</h2>
+      <p class="hint">Для FaceTime в браузере. Страницу FaceTime туннель открывает и так,
+         но звук и видео браузер шлёт напрямую на серверы Apple, мимо прокси, - а их
+         провайдер режет и замедляет: звонок соединяется, потом картинка рассыпается
+         на пиксели или пропадает звук. Эта функция заворачивает в туннель весь трафик
+         к сетям Apple, включая звук и видео. Остальной трафик она не трогает.</p>
+      <div class="row">
+        <button id="btn-calls" class="ghost">Включить</button>
+        <span id="calls-text" class="hint">Читаю состояние…</span>
+      </div>
+      <p class="hint">Нужны права администратора - на включение и выключение: создаётся
+         виртуальный сетевой адаптер. Дальше работает сама, в том числе после перезагрузки.</p>
+    </div>
+
+    <div class="card defender">
+      <h2>Защитник Windows</h2>
+      <p class="hint">Microsoft Defender иногда принимает программу за вредоносную: она не
+         подписана, а проверка по поведению ошибается на таких файлах. Тогда он удаляет
+         <b>panel.exe</b>. Кнопка добавляет в исключения только этот файл (и будущие
+         <b>ZapretPlusPlus-*.exe</b> рядом с ним), а не всю папку. Проверка именно этого
+         файла отключится - нажимайте, только если доверяете источнику.</p>
+      <div class="row">
+        <button id="btn-defender" class="ghost">Исключить из проверки Defender</button>
+        <span id="defender-text" class="hint"></span>
+      </div>
+      <p class="hint">Нужны права администратора. Если Defender уже удалил файл, до запуска
+         поможет <b>exclude-defender.cmd</b> из релиза: запустить его, потом скачать exe заново.</p>
+    </div>
+
+    <div class="card appver">
+      <h2>Версия приложения</h2>
+      <p class="hint">Новые версии берутся из релизов на GitHub. Когда выходит новая,
+         вверху появляется кнопка «Обновить»: панель скачает её, сверит контрольную
+         сумму и перезапустится сама.</p>
+      <div class="row">
+        <button id="btn-upd-check" class="ghost">Проверить обновления</button>
+        <span id="upd-text" class="hint"></span>
+      </div>
+      <div class="row">
+        <button id="btn-shortcut" class="ghost">Создать ярлык в меню «Пуск»</button>
+        <span id="shortcut-text" class="hint"></span>
+      </div>
+      <p class="hint">Ярлык ведёт на тот файл, который сейчас запущен. Если программа
+         лежит в «Загрузках» или в другой папке, ярлык нужен, чтобы открывать её из «Пуска».</p>
+    </div>
+
+    <div class="card mtu">
+      <h2>Размер пакета (MTU)</h2>
+      <p class="hint">Если по дороге до интернета пакеты режутся, а сообщение об этом
+         блокируется, крупные пакеты исчезают молча. Пинг идёт, DNS отвечает, а сайты
+         виснут на середине загрузки — и выглядит это в точности как блокировка.</p>
+      <div class="row">
+        <button id="btn-mtu-check" class="ghost">Измерить</button>
+        <span id="mtu-text" class="hint"></span>
+      </div>
+      <div id="mtu-fix" class="row hidden"></div>
+    </div>
+  </section>
+
+</main>
+
+<script src="/static/routes.js"></script>
+<script src="/static/domain_tools.js"></script>
+<script src="/static/app.js"></script>
+<script src="/static/system.js"></script>
+<script src="/static/servers.js"></script>
+<script src="/static/safety.js"></script>
+<script src="/static/dpi.js"></script>
+<script src="/static/tray.js"></script>
+<script src="/static/i18n.js"></script>
+<script src="/static/ui.js"></script>
+<script src="/static/interactions.js"></script>
+</body>
+</html>
